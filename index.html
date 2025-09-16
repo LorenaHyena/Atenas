@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="guilds">
+      <div class="logo" title="Nexus">N</div>
+      <div class="separator"></div>
+      <button id="new-dm" class="icon" title="Nova Mensagem Direta">+</button>
+      <button id="pins-open" class="icon" title="Mensagens Fixadas">📌</button>
+      <div class="spacer"></div>
+      <button id="toggle-theme" class="icon" title="Alternar Tema">🌓</button>
+      </aside>
+
+    <aside id="channels">
+      <header class="server-title">
+        <span>Servidor Nexus</span>
+        <button id="add-channel" title="Criar Novo Canal">＋</button>
+      </header>
+      <div class="section">Canais de Texto</div>
+      <ul id="text-channels" class="list"></ul>
+      <div class="section">Mensagens Diretas</div>
+      <ul id="dm-list" class="list"></ul>
+    </aside>
+
+    <main id="chat">
+      <header id="chat-header">
+        <h2 id="channel-title"></h2>
+        <input id="search" type="search" placeholder="Buscar neste canal..." />
+      </header>
+
+      <section id="messages"></section>
+
+      <footer id="composer">
+        <label class="icon-button">
+          <input id="file-input" type="file" hidden />📎
+        </label>
+        <div class="input-wrapper">
+          <input id="message" placeholder="Digite sua mensagem" autocomplete="off" />
+          <button id="emoji-btn" class="icon-button">😊</button>
+        </div>
+        <button id="send" class="icon-button">➤</button>
+        <div id="emoji-panel" class="popover" hidden></div>
+      </footer>
+    </main>
+  </div>
+
+  <template id="msg-template">
+    <article class="msg" data-id="">
+      <img class="avatar" alt="Avatar" />
+      <div class="bubble">
+        <header>
+          <span class="author"></span>
+          <time class="time"></time>
+        </header>
+        <div class="content"></div>
+        <div class="attachments"></div>
+        <div class="reactions"></div>
+      </div>
+      <menu class="msg-actions">
+        <button data-act="react" title="Reagir">😊</button>
+        <button data-act="pin" title="Fixar">📌</button>
+        <button data-act="edit" title="Editar">✎</button>
+        <button data-act="del" title="Excluir">🗑</button>
+      </menu>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
